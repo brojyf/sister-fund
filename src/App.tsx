@@ -45,6 +45,7 @@ export default function App() {
   if (!summary) return null
 
   const dayIsUp = summary.dayGain >= 0
+  const gainIsUp = summary.totalGain >= 0
 
   return (
     <main className="sheet">
@@ -67,10 +68,15 @@ export default function App() {
             {dayIsUp ? '▲' : '▼'} 今日 {signedMoney.format(summary.dayGain)}
           </span>
           <span className="delta__divider" aria-hidden="true" />
-          <span className="delta">结算收益 {signedMoney.format(summary.totalGain)}</span>
+          <span className={gainIsUp ? 'delta delta--up' : 'delta delta--down'}>
+            结算收益 {signedMoney.format(summary.totalGain)}
+          </span>
           <span className="delta__divider" aria-hidden="true" />
-          <span className="delta">{percent.format(summary.totalReturnRate)}</span>
+          <span className={gainIsUp ? 'delta delta--up' : 'delta delta--down'}>
+            收益率 {percent.format(summary.totalReturnRate)}
+          </span>
         </p>
+        <p className="hero__principal">本金 {money.format(summary.principal)}</p>
       </section>
 
       <section className="panel" aria-label="你的资产">

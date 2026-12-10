@@ -109,6 +109,14 @@
   font-size: 0.95rem;
 }
 
+.hero__principal {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
 .delta {
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
@@ -385,12 +393,12 @@
   }
   /* 明细可横向滚动，保留份额及两个收益口径 */
   .flows__table th {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     letter-spacing: 0.06em;
   }
   .flows__table td,
   .flows__table td:not(:first-child) {
-    font-size: 0.72rem;
+    font-size: 0.8rem;
   }
   .flows__table td {
     padding: 0.75rem 0;
